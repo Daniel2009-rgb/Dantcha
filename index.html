@@ -1,45 +1,95 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Dantcha AI Chat</title>
+  <title>Dantcha AI - Mwalimu Wako</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    body {font-family: sans-serif; background:#111; color:white; padding:20px; max-width:600px; margin:auto}
-    #chat {height:400px; overflow-y:auto; border:1px solid #444; padding:10px; margin-bottom:10px; border-radius:10px}
-    .msg {margin:10px 0; padding:10px; border-radius:10px}
-    .user {background:#1e90ff; text-align:right}
-    .ai {background:#333}
-    input {width:75%; padding:10px; border:none; border-radius:5px}
-    button {width:20%; padding:10px; border:none; background:#1e90ff; color:white; border-radius:5px}
+    body {font-family: sans-serif; background:#0f172a; color:white; padding:15px; max-width:600px; margin:auto}
+    h1 {text-align:center; font-size:22px}
+    p {text-align:center; color:#94a3b8; font-size:13px}
+    .top {display:flex; gap:8px; margin-bottom:10px}
+    select {flex:1; padding:10px; border-radius:8px; border:none; background:#1e293b; color:white}
+    #chat {height:420px; overflow-y:auto; border:1px solid #334155; padding:10px; margin-bottom:10px; border-radius:12px; background:#111827}
+    .msg {margin:10px 0; padding:12px; border-radius:12px; line-height:1.6; white-space:pre-wrap; font-size:15px}
+    .user {background:#1e90ff; text-align:right; margin-left:30px}
+    .ai {background:#1e293b; margin-right:10px}
+    .row {display:flex; gap:6px}
+    input {flex:1; padding:12px; border:none; border-radius:8px}
+    button {padding:12px 16px; border:none; background:#1e90ff; color:white; border-radius:8px; font-weight:bold}
+    .quick {display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px}
+    .quick button {background:#334155; font-size:12px; padding:8px 10px}
   </style>
 </head>
 <body>
-  <h1>🤖 Dantcha AI</h1>
+  <h1>🤖 Dantcha AI - Mwalimu Wako</h1>
+  <p>Chagua somo na kidato, halafu niambie unataka nifundishe nini</p>
+
+  <div class="top">
+    <select id="somo">
+      <option>Hisabati</option>
+      <option>Biology</option>
+      <option>Chemistry</option>
+      <option>Physics</option>
+      <option>Kiswahili</option>
+      <option>English</option>
+      <option>Geography</option>
+      <option>History</option>
+    </select>
+    <select id="kidato">
+      <option>Form 1</option>
+      <option>Form 2</option>
+      <option>Form 3</option>
+      <option>Form 4</option>
+    </select>
+  </div>
+
+  <div class="quick">
+    <button onclick="quickAsk('Nifundishe mada hii kwa hatua')">📖 Nifundishe</button>
+    <button onclick="quickAsk('Nipe maswali 3 ya kujipima kwenye mada hii')">✍️ Nipe Jaribio</button>
+    <button onclick="quickAsk('Nifafanulie kwa mfano rahisi wa Tanzania')">💡 Mfano Rahisi</button>
+  </div>
+
   <div id="chat"></div>
-  <input id="msg" placeholder="Uliza chochote...">
-  <button onclick="send()">Tuma</button>
+  <div class="row">
+    <input id="msg" placeholder="Mf: Nifundishe Photosynthesis..." onkeypress="if(event.key==='Enter') send()">
+    <button onclick="send()">Tuma</button>
+  </div>
 
 <script>
 const chat = document.getElementById('chat');
+let history = [];
+
 function addMsg(text, who){
   chat.innerHTML += `<div class="msg ${who}">${text}</div>`;
   chat.scrollTop = chat.scrollHeight;
 }
+function quickAsk(text){
+  document.getElementById('msg').value = text;
+  send();
+}
 async function send(){
   let input = document.getElementById('msg');
-  let text = input.value;
+  let text = input.value.trim();
   if(!text) return;
+  let somo = document.getElementById('somo').value;
+  let kidato = document.getElementById('kidato').value;
   addMsg(text, 'user');
+  history.push({role: 'user', content: text});
   input.value = '';
+  addMsg('Mwalimu anaandika...', 'ai');
   
   let res = await fetch('/.netlify/functions/chat', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({message: text})
+    body: JSON.stringify({message: text, history: history, somo: somo, kidato: kidato})
   })
   let data = await res.json()
+  // Ondoa "anaandika..."
+  chat.lastChild.remove();
   addMsg(data.reply, 'ai')
+  history.push({role: 'assistant', content: data.reply});
 }
+addMsg('Karibu! Mimi ni Mwalimu Dantcha. Chagua somo na kidato juu, halafu niambie unataka nifundishe mada gani leo?', 'ai');
 </script>
 </body>
-    </html>
+        </html>

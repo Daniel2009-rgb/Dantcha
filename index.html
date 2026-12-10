@@ -1,95 +1,275 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Dantcha AI - Mwalimu Wako</title>
+  <title>Dantcha AI - Mwalimu wa Wanafunzi</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body {font-family: sans-serif; background:#0f172a; color:white; padding:15px; max-width:600px; margin:auto}
-    h1 {text-align:center; font-size:22px}
-    p {text-align:center; color:#94a3b8; font-size:13px}
-    .top {display:flex; gap:8px; margin-bottom:10px}
+    h1 {text-align:center; font-size:22px; margin-bottom:5px}
+    p {text-align:center; color:#94a3b8; font-size:13px; margin-top:0}
+    .top {display:flex; gap:8px; margin-bottom:8px}
     select {flex:1; padding:10px; border-radius:8px; border:none; background:#1e293b; color:white}
+    .other-input {display:none; margin-bottom:10px}
+    .other-input input {width:100%; box-sizing:border-box; padding:12px; border-radius:8px; border:2px solid #1e90ff; background:#1e293b; color:white}
     #chat {height:420px; overflow-y:auto; border:1px solid #334155; padding:10px; margin-bottom:10px; border-radius:12px; background:#111827}
     .msg {margin:10px 0; padding:12px; border-radius:12px; line-height:1.6; white-space:pre-wrap; font-size:15px}
     .user {background:#1e90ff; text-align:right; margin-left:30px}
     .ai {background:#1e293b; margin-right:10px}
     .row {display:flex; gap:6px}
-    input {flex:1; padding:12px; border:none; border-radius:8px}
-    button {padding:12px 16px; border:none; background:#1e90ff; color:white; border-radius:8px; font-weight:bold}
+    .row input {flex:1; padding:12px; border:none; border-radius:8px}
+    button {padding:12px 16px; border:none; background:#1e90ff; color:white; border-radius:8px; font-weight:bold; cursor:pointer}
     .quick {display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px}
     .quick button {background:#334155; font-size:12px; padding:8px 10px}
+    .msg img {width:100%; border-radius:10px; margin-top:10px; background:white; display:block}
+    .msg small {color:#94a3b8; font-size:11px}
+    .past {background:#1e293b; padding:12px; border-radius:12px; margin-bottom:10px}
+    .past h3 {margin:0 0 8px 0; font-size:14px}
+    .past-row {display:flex; gap:6px; margin-bottom:6px}
+    .past-row select {flex:1}
+    .voice-btn {background:#22c55e !important}
+    .listen-btn {background:#f59e0b !important; font-size:12px; padding:6px 10px; margin-top:6px; border-radius:8px; border:none; color:white; cursor:pointer}
   </style>
 </head>
 <body>
-  <h1>🤖 Dantcha AI - Mwalimu Wako</h1>
-  <p>Chagua somo na kidato, halafu niambie unataka nifundishe nini</p>
+  <h1>🤖 Dantcha AI - Mwalimu wa Wanafunzi</h1>
+  <p>Darasa la 1 hadi Chuo - Kwa Wanafunzi Tu</p>
 
   <div class="top">
-    <select id="somo">
+    <select id="somo" onchange="checkOther('somo')">
       <option>Hisabati</option>
       <option>Biology</option>
       <option>Chemistry</option>
       <option>Physics</option>
+      <option>Geography</option>
       <option>Kiswahili</option>
       <option>English</option>
-      <option>Geography</option>
       <option>History</option>
+      <option>Civics</option>
+      <option>Commerce</option>
+      <option>Bookkeeping</option>
+      <option>Computer</option>
+      <option value="other">✏️ Other - Andika Somo Lako...</option>
     </select>
-    <select id="kidato">
+    <select id="kidato" onchange="checkOther('kidato')">
+      <option>Darasa 1</option>
+      <option>Darasa 2</option>
+      <option>Darasa 3</option>
+      <option>Darasa 4</option>
+      <option>Darasa 5</option>
+      <option>Darasa 6</option>
+      <option>Darasa 7</option>
       <option>Form 1</option>
       <option>Form 2</option>
       <option>Form 3</option>
       <option>Form 4</option>
+      <option>Form 5</option>
+      <option>Form 6</option>
+      <option>Chuo / University</option>
+      <option value="other">✏️ Other - Andika Darasa Lako...</option>
     </select>
+  </div>
+
+  <div id="somoOther" class="other-input">
+    <input id="somoCustom" placeholder="Andika somo lako hapa... Mf: Accounting, Additional Maths">
+  </div>
+  <div id="kidatoOther" class="other-input">
+    <input id="kidatoCustom" placeholder="Andika darasa lako hapa... Mf: Darasa 5, Form 2, Diploma Mwaka 1">
   </div>
 
   <div class="quick">
     <button onclick="quickAsk('Nifundishe mada hii kwa hatua')">📖 Nifundishe</button>
-    <button onclick="quickAsk('Nipe maswali 3 ya kujipima kwenye mada hii')">✍️ Nipe Jaribio</button>
-    <button onclick="quickAsk('Nifafanulie kwa mfano rahisi wa Tanzania')">💡 Mfano Rahisi</button>
+    <button onclick="quickAsk('Nionyeshe mchoro wa mada hii na unielezee')">🖼️ Mchoro</button>
+    <button onclick="quickAsk('Nipe maswali 3 ya kujipima')">✍️ Jaribio</button>
+    <button onclick="quickAsk('Nifafanulie kwa mfano rahisi')">💡 Mfano Rahisi</button>
+  </div>
+
+  <div class="past">
+    <h3>📚 Past Papers za NECTA</h3>
+    <div class="past-row">
+      <select id="ppSomo">
+        <option>Biology</option>
+        <option>Chemistry</option>
+        <option>Physics</option>
+        <option>Hisabati</option>
+        <option>Geography</option>
+        <option>Kiswahili</option>
+        <option>English</option>
+        <option>History</option>
+        <option>Civics</option>
+      </select>
+      <select id="ppMwaka">
+        <option>2024</option>
+        <option>2023</option>
+        <option>2022</option>
+        <option>2021</option>
+        <option>2020</option>
+        <option>2019</option>
+      </select>
+      <select id="ppKidato">
+        <option>Form 4</option>
+        <option>Form 2</option>
+        <option>Darasa 7</option>
+        <option>Form 6</option>
+      </select>
+    </div>
+    <button onclick="funguaPastPaper()" style="width:100%">Fungua Past Paper</button>
+    <button onclick="quickAsk('Nipe maswali 3 kama ya NECTA ya ' + document.getElementById('ppSomo').value + ' mwaka ' + document.getElementById('ppMwaka').value)" style="width:100%; background:#334155; margin-top:6px">✍️ Nipe Maswali Kama ya NECTA</button>
   </div>
 
   <div id="chat"></div>
   <div class="row">
-    <input id="msg" placeholder="Mf: Nifundishe Photosynthesis..." onkeypress="if(event.key==='Enter') send()">
+    <button class="voice-btn" onclick="sikiliza()" style="padding:12px 14px">🎤</button>
+    <input id="msg" placeholder="Uliza chochote cha shule..." onkeypress="if(event.key==='Enter') send()">
     <button onclick="send()">Tuma</button>
   </div>
 
 <script>
+// ============ MAKTABA YA MICHORO ============
+const MAKTABA = {
+  "structure of the earth": "images/earth-structure.jpg",
+  "earth": "images/earth-structure.jpg",
+  "water cycle": "images/water-cycle.jpg",
+  "volcano": "images/volcano.jpg",
+  "river": "images/river.jpg",
+  "soil profile": "images/soil-profile.jpg",
+  "heart": "images/heart.jpg",
+  "moyo": "images/heart.jpg",
+  "photosynthesis": "images/photosynthesis.jpg",
+  "digestive": "images/digestive.jpg",
+  "plant cell": "images/plant-cell.jpg",
+  "animal cell": "images/animal-cell.jpg",
+  "eye": "images/eye.jpg",
+  "kidney": "images/kidney.jpg",
+  "atom": "images/atom.jpg",
+  "periodic": "images/periodic.jpg",
+  "circuit": "images/circuit.jpg",
+  "solar system": "images/solar-system.jpg",
+  "light": "images/light.jpg",
+  "pythagoras": "images/pythagoras.jpg",
+  "circle": "images/circle.jpg",
+};
+
 const chat = document.getElementById('chat');
 let history = [];
 
+function checkOther(type){
+  if(type === 'somo'){
+    let val = document.getElementById('somo').value;
+    document.getElementById('somoOther').style.display = (val === 'other') ? 'block' : 'none';
+    if(val === 'other') document.getElementById('somoCustom').focus();
+  }
+  if(type === 'kidato'){
+    let val = document.getElementById('kidato').value;
+    document.getElementById('kidatoOther').style.display = (val === 'other') ? 'block' : 'none';
+    if(val === 'other') document.getElementById('kidatoCustom').focus();
+  }
+}
+
+function getSomoNaLevel(){
+  let somoSelect = document.getElementById('somo').value;
+  let kidatoSelect = document.getElementById('kidato').value;
+  let somo = (somoSelect === 'other') ? document.getElementById('somoCustom').value.trim() : somoSelect;
+  let kidato = (kidatoSelect === 'other') ? document.getElementById('kidatoCustom').value.trim() : kidatoSelect;
+  if(!somo) somo = "General";
+  if(!kidato) kidato = "Mwanafunzi";
+  return { somo, kidato };
+}
+
 function addMsg(text, who){
+  if (who === 'ai' && text !== 'Mwalimu anaandika...') {
+    // --- MICHOORO: Maktaba kwanza, Pollinations kama backup ---
+    let lower = text.toLowerCase();
+    let pichaKutokaMaktaba = null;
+    for (let key in MAKTABA) {
+      if (lower.includes(key)) { pichaKutokaMaktaba = MAKTABA[key]; break; }
+    }
+    if (pichaKutokaMaktaba) {
+      text = text.replace(/\[PICHA:.*?\]/g, '');
+      text += `<br><img src="${pichaKutokaMaktaba}" onerror="this.style.display='none'" alt="Mchoro"><br><small>Mchoro kutoka Maktaba ya Dantcha ✅</small>`;
+    } else if (text.includes('[PICHA:')) {
+      let match = text.match(/\[PICHA: (.*?)\]/);
+      if (match) {
+        let prompt = match[1];
+        let imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt + ', educational diagram, clear labels, white background, simple')}`;
+        text = text.replace(/\[PICHA:.*?\]/, `<br><img src="${imgUrl}" alt="Mchoro"><br><small>Mchoro wa AI - Angalia maneno vizuri</small>`);
+      }
+    }
+    // --- VOICE: Ongeza button ya kusikiliza ---
+    let btnId = 't' + Date.now() + Math.floor(Math.random()*1000);
+    window[btnId] = text;
+    text += `<br><button class="listen-btn" onclick="somaJibu(window['${btnId}'])">🔊 Nisomee Jibu</button> <button class="listen-btn" style="background:#334155" onclick="window.speechSynthesis.cancel()">⏹️ Simamisha</button>`;
+  }
   chat.innerHTML += `<div class="msg ${who}">${text}</div>`;
   chat.scrollTop = chat.scrollHeight;
 }
+
 function quickAsk(text){
   document.getElementById('msg').value = text;
   send();
 }
+
 async function send(){
   let input = document.getElementById('msg');
   let text = input.value.trim();
   if(!text) return;
-  let somo = document.getElementById('somo').value;
-  let kidato = document.getElementById('kidato').value;
+  let { somo, kidato } = getSomoNaLevel();
   addMsg(text, 'user');
   history.push({role: 'user', content: text});
   input.value = '';
   addMsg('Mwalimu anaandika...', 'ai');
-  
-  let res = await fetch('/.netlify/functions/chat', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({message: text, history: history, somo: somo, kidato: kidato})
-  })
-  let data = await res.json()
-  // Ondoa "anaandika..."
-  chat.lastChild.remove();
-  addMsg(data.reply, 'ai')
-  history.push({role: 'assistant', content: data.reply});
+  try {
+    let res = await fetch('/.netlify/functions/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message: text, history: history, somo: somo, kidato: kidato})
+    })
+    let data = await res.json()
+    chat.lastChild.remove();
+    addMsg(data.reply, 'ai')
+    history.push({role: 'assistant', content: data.reply});
+  } catch(e){
+    chat.lastChild.remove();
+    addMsg('Samahani, kuna tatizo la mtandao. Jaribu tena.', 'ai');
+  }
 }
-addMsg('Karibu! Mimi ni Mwalimu Dantcha. Chagua somo na kidato juu, halafu niambie unataka nifundishe mada gani leo?', 'ai');
+
+// ============ PAST PAPERS ============
+function funguaPastPaper(){
+  let somo = document.getElementById('ppSomo').value;
+  let mwaka = document.getElementById('ppMwaka').value;
+  let kidato = document.getElementById('ppKidato').value;
+  let url = `https://www.google.com/search?q=NECTA+${kidato}+${somo}+${mwaka}+past+paper+pdf`;
+  window.open(url, '_blank');
+  addMsg(`Nimekufungulia Past Paper ya ${somo} ${kidato} ${mwaka}. Ijaribu, ukimaliza niambie "Nisaidie kusahihisha" ili nikusahihishe.`, 'ai');
+}
+
+// ============ VOICE ============
+function sikiliza(){
+  let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ alert('Simu yako haiungi mkono voice. Andika badala yake.'); return; }
+  let rec = new SR();
+  rec.lang = 'sw-TZ';
+  rec.start();
+  document.getElementById('msg').placeholder = '🎤 Nasikiliza... Ongea sasa...';
+  rec.onresult = (e) => {
+    let text = e.results[0][0].transcript;
+    document.getElementById('msg').value = text;
+    document.getElementById('msg').placeholder = 'Uliza chochote cha shule...';
+    send();
+  };
+  rec.onerror = () => { document.getElementById('msg').placeholder = 'Uliza chochote cha shule...'; };
+}
+
+function somaJibu(text){
+  let safi = text.replace(/<[^>]*>/g, '').replace(/\[PICHA:.*?\]/g, '');
+  let utt = new SpeechSynthesisUtterance(safi);
+  utt.lang = 'sw-TZ';
+  utt.rate = 0.9;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utt);
+}
+
+addMsg('Karibu! Mimi ni Mwalimu Dantcha wa wanafunzi. Chagua somo na darasa lako. Kama huoni lako, chagua Other na uandike mwenyewe. Unaweza kuongea kwa kubonyeza 🎤 au kubonyeza 🔊 Nisomee Jibu. Unataka nikufundishe nini leo?', 'ai');
 </script>
 </body>
-        </html>
+                       </html>

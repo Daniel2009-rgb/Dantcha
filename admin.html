@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dantcha Admin</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:sans-serif;background:#0f172a;color:white;padding:20px;max-width:500px;margin:auto}input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;box-sizing:border-box}button{width:100%;padding:14px;background:#22c55e;color:white;border:none;border-radius:8px;font-weight:bold;cursor:pointer}.code{font-size:26px;background:#1e293b;padding:20px;text-align:center;border-radius:12px;margin-top:15px;letter-spacing:2px;font-weight:bold;border:2px dashed #f59e0b}.hist{background:#1e293b;padding:12px;border-radius:12px;margin-top:10px;font-size:14px}</style>
+</head>
+<body>
+<h2>🔐 Dantcha Admin - Tengeneza Code</h2>
+<p style="color:#94a3b8">Hii ni kwa ajili yako tu. Usi-share link hii.</p>
+<label>Jina la Mwanafunzi:</label>
+<input id="jina" placeholder="Mf: Juma - Form 2">
+<label>Namba ya Muamala aliyotuma:</label>
+<input id="muamala" placeholder="Mf: QK7X123ABC">
+<label>Amechagua Kifurushi Gani?</label>
+<select id="pkg"><option value="SIKU">Siku 1 - 500 Tsh</option><option value="WIKI">Wiki 1 - 2,000 Tsh</option><option value="MWEZI">Mwezi 1 - 5,000 Tsh</option><option value="MUHULA">Muhula - 12,000 Tsh</option></select>
+<button onclick="tengeneza()">✨ Tengeneza Code</button>
+<div id="out"></div>
+<div id="history"></div>
+<script>
+let historia = JSON.parse(localStorage.getItem('dantcha_admin_hist') || '[]');
+function onyeshaHist(){
+  let h = '<h3>Historia ya Code Ulizotengeneza</h3>';
+  historia.slice(-10).reverse().forEach(x => { h += `<div class="hist"><b>${x.code}</b><br>${x.jina} - ${x.muamala} - ${x.tarehe}</div>` });
+  document.getElementById('history').innerHTML = h;
+}
+onyeshaHist();
+function tengeneza(){
+  let jina = document.getElementById('jina').value.trim() || 'Mwanafunzi';
+  let muamala = document.getElementById('muamala').value.trim() || '-';
+  let pkg = document.getElementById('pkg').value;
+  let namba = Math.floor(1000 + Math.random()*9000);
+  let code = `DANTCHA-${pkg}-${namba}`;
+  document.getElementById('out').innerHTML = `<div class="code">${code}</div><p style="text-align:center">Nakili hii code na umtumia mwanafunzi WhatsApp</p><button onclick="navigator.clipboard.writeText('${code}');alert('Imenakiliwa!')" style="background:#1e90ff">📋 Nakili Code</button><button onclick="window.open('https://wa.me/?text=${encodeURIComponent('Hongera! Malipo yako yamepokelewa. Hii hapa Code yako ya kufungua Dantcha: '+code+' - Andika kwenye app kwenye HATUA 3.')}', '_blank')" style="background:#22c55e; margin-top:8px">📱 Tuma kwa WhatsApp</button>`;
+  historia.push({code, jina, muamala, tarehe: new Date().toLocaleString('sw-TZ')});
+  localStorage.setItem('dantcha_admin_hist', JSON.stringify(historia));
+  onyeshaHist();
+}
+</script>
+</body>
+  </html>

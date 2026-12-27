@@ -86,15 +86,15 @@
     <div class="pay-box">
       <h2>🔒 Maswali Yako Bure Yameisha</h2>
       <p style="color:#94a3b8">Umetumia maswali 5 bure. Lipia ili uendelee kujifunza!</p>
-      <div class="pkg active" onclick="chaguaPkg(this, 'Siku 1', 500, 1)"><b>Siku 1 - 500 Tsh</b><br><span>Jaribu leo tu</span></div>
-      <div class="pkg" onclick="chaguaPkg(this, 'Wiki 1', 2000, 7)"><b>Wiki 1 - 2,000 Tsh</b><br><span>Kwa mitihani ya wiki hii</span></div>
+      <div class="pkg active" onclick="chaguaPkg(this, 'Siku 1', 200, 1)"><b>Siku 1 - 200 Tsh</b><br><span>Jaribu leo tu</span></div>
+      <div class="pkg" onclick="chaguaPkg(this, 'Wiki 1', 1000, 7)"><b>Wiki 1 - 1,000 Tsh</b><br><span>Kwa mitihani ya wiki hii</span></div>
       <div class="pkg" onclick="chaguaPkg(this, 'Mwezi 1', 5000, 30)"><b>Mwezi 1 - 5,000 Tsh ⭐ Bora Zaidi</b><br><span>Maswali yasiyokuwa na kikomo + Michoro + Past Papers</span></div>
-      <div class="pkg" onclick="chaguaPkg(this, 'Muhula', 12000, 90)"><b>Muhula Mzima - 12,000 Tsh</b><br><span>Miezi 3 - Mzazi analipia mara moja</span></div>
+      <div class="pkg" onclick="chaguaPkg(this, 'Muhula', 15000, 90)"><b>Muhula Mzima - 15,000 Tsh</b><br><span>Miezi 3 - Mzazi analipia mara moja</span></div>
 
       <div style="background:#0f172a; padding:12px; border-radius:12px; margin-top:12px; text-align:left">
         <b>HATUA 1: Lipa</b><br>
-        Tuma pesa kwa <b>M-Pesa: 074X XXX XXXX</b> [WEKA NAMBARI YAKO]<br>
-        Jina: <b>Dantcha AI</b><br><br>
+        Tuma pesa kwa <b>mix by yas: +255773184181</b> [WEKA NAMBARI YAKO]<br>
+        Jina: Hussein mjema<b></b><br><br>
         <b>HATUA 2: Tuma Muamala</b><br>
         <input id="muamala" placeholder="Mf: QK7X123ABC" style="width:100%; box-sizing:border-box; padding:12px; margin-top:6px; border-radius:8px; border:none">
         <button onclick="tumaMuamala()" style="width:100%; background:#22c55e; margin-top:8px">📱 Tuma Kwenye WhatsApp ya Dantcha</button>
@@ -149,7 +149,7 @@ function addMsg(text, who){
     } else if (text.includes('[PICHA:')) {
       let match = text.match(/\[PICHA: (.*?)\]/);
       if (match) {
-        let imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(match[1] + ', educational diagram, clear labels, white background, simple')}`;
+        let imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(match[1] + ', single simple diagram, one subject only, black line drawing, plain white background, no text, no labels, no words, no collage, no panels, no poster, no infographic')}?width=1024&height=768&model=flux&nologo=true';
         text = text.replace(/\[PICHA:.*?\]/, `<br><img src="${imgUrl}" alt="Mchoro"><br><small>Mchoro wa AI</small>`);
       }
     }
@@ -164,7 +164,7 @@ function quickAsk(text){ document.getElementById('msg').value = text; send(); }
 
 // ============ MALIPO + CODE SYSTEM ============
 let pkgChaguliwa = 'Siku 1';
-let beiChaguliwa = 500;
+let beiChaguliwa = 200;
 let sikuChaguliwa = 1;
 
 function chaguaPkg(el, jina, bei, siku){
@@ -193,7 +193,7 @@ function tumaMuamala(){
   let code = document.getElementById('muamala').value.trim();
   if(!code || code.length < 5){ alert('Andika namba ya muamala kwanza. Mf: QK7X123ABC'); return; }
   let msg = `Habari Dantcha! Nimechagua ${pkgChaguliwa} (${beiChaguliwa} Tsh). Namba ya muamala: ${code}. Nipe Code ya kufungua tafadhali.`;
-  let whatsapp = '2557XXXXXXXXX'; // <-- WEKA NAMBARI YAKO YA WHATSAPP HAPA
+  let whatsapp = '255738221562'; // <-- WEKA NAMBARI YAKO YA WHATSAPP HAPA
   window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
   alert('Sawa! Tumetuma ujumbe WhatsApp. Subiri Dantcha akutumie Code ya kufungua, halafu uandike hapa chini kwenye HATUA 3.');
 }

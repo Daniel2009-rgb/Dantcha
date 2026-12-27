@@ -149,7 +149,7 @@ function addMsg(text, who){
     } else if (text.includes('[PICHA:')) {
       let match = text.match(/\[PICHA: (.*?)\]/);
       if (match) {
-        let imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(match[1] + ', single simple diagram, one subject only, black line drawing, plain white background, no text, no labels, no words, no collage, no panels, no poster, no infographic')}?width=1024&height=768&model=flux&nologo=true';
+        let imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(match[1] + ', single simple diagram, one subject only, black line drawing, plain white background, no text, no labels, no words, no collage, no panels, no poster, no infographic')}?width=1024&height=768&model=flux&nologo=true`;
         text = text.replace(/\[PICHA:.*?\]/, `<br><img src="${imgUrl}" alt="Mchoro"><br><small>Mchoro wa AI</small>`);
       }
     }
